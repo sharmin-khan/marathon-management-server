@@ -29,6 +29,12 @@ async function run() {
     const marathonCollection = client
       .db("marathonManagement")
       .collection("marathon");
+    //get api to fetch all marathon
+    app.get("/marathonCard", async (req, res) => {
+      const cursor = marathonCollection.find();
+      const result = await cursor.toArray();
+      res.send(result);
+    });
     //GET API to fetch 6 marathons
     app.get("/marathon", async (req, res) => {
       const cursor = marathonCollection.find().limit(6);
