@@ -33,9 +33,9 @@ async function run() {
       res.send(result);
     });
 
-    //  6 Marathon Cards (for Home page)
+    //  8 Marathon Cards (for Home page)
     app.get("/marathon", async (req, res) => {
-      const result = await marathonCollection.find().limit(6).toArray();
+      const result = await marathonCollection.find().limit(8).toArray();
       res.send(result);
     });
 
